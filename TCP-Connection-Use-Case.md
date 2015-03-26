@@ -27,3 +27,28 @@ Here is a partially implemented proposal
     * if the fingerprints match, the incoming certificate is added to the trusted certificates permanently, the connection is accepted, the device is added to the trusted TCP devices
     * if the fingerprints do not match, the connection is closed
     * in any case the "trusted fingerprint" is cleared and a toast message is shown to the user with information about the success or failure
+
+#How to Test
+1. Checkout the wip/tls branch, build the app and install it
+1. Get the Android IP (under Settings)
+    ```Example: 192.168.31.130```
+1. If using the emulator additional steps are required:
+    1. Connect to the emulator ```telnet localhost 5554```
+    1. Then redirect a PC port to the emulator ```redir add tcp:12233:12233```
+    1. Then use localhost instead of the IP in next steps
+1. Try to connect to Android using SSL and a self-signed cert and a private key:
+   ```openssl s_client -connect 192.168.31.130:12233 -cert certificate.pem -key key.pem```
+   The connection should be accepted and then closed because the certificate is not trusted
+1. Create the fingerprint for the certificate:
+    ```openssl x509 -in certificate.pem -fingerprint -sha1 -noout```
+    That should look like:
+    ```SHA1 Fingerprint=14:5F:C4:F5:A9:E9:18:37:2A:8F:BA:82:68:48:01:CE:D6:8C:03:9E```
+1. Grab the fingerprint and add at the end "-" followed by a device label for your PC:
+    ```14:5F:C4:F5:A9:E9:18:37:2A:8F:BA:82:68:48:01:CE:D6:8C:03:9E-MyComputer```
+1. Open http://zxing.appspot.com/generator select Text contents, paste the string and get the QRCode:
+    http://zxing.org/w/chart?cht=qr&chs=350x350&chld=M&choe=UTF-8&chl=14%3A5F%3AC4%3AF5%3AA9%3AE9%3A18%3A37%3A2A%3A8F%3ABA%3A82%3A68%3A48%3A01%3ACE%3AD6%3A8C%3A03%3A9E-MyComputer
+1. Open Nuntius on the phone, select QRCode menu item and scan the QRCode
+1. Try again to connect to the phone using SSL:
+    ```openssl s_client -connect 192.168.31.130:12233 -cert certificate.pem -key key.pem```
+
+The connection should be established!
