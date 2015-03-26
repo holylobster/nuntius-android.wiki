@@ -29,7 +29,7 @@ Here is a partially implemented proposal
     * in any case the "trusted fingerprint" is cleared and a toast message is shown to the user with information about the success or failure
 
 #How to Test
-1. Checkout the wip/tls branch, build the app and install it
+1. Checkout the https://github.com/holylobster/nuntius-android/tree/wip/tls branch, build the app and install it
 1. Get the Android IP (under Settings)
     ```Example: 192.168.31.130```
 1. If using the emulator additional steps are required:
