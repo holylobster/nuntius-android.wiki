@@ -44,7 +44,7 @@ Here is a partially implemented proposal
     That should look like:
     ```SHA1 Fingerprint=14:5F:C4:F5:A9:E9:18:37:2A:8F:BA:82:68:48:01:CE:D6:8C:03:9E```
 1. Grab the fingerprint and add at the end "-" followed by a device label for your PC:
-    ```14:5F:C4:F5:A9:E9:18:37:2A:8F:BA:82:68:48:01:CE:D6:8C:03:9E-MyComputer```
+    14:5F:C4:F5:A9:E9:18:37:2A:8F:BA:82:68:48:01:CE:D6:8C:03:9E-MyComputer
 1. Open http://zxing.appspot.com/generator select Text contents, paste the string and get the QRCode:
     http://zxing.org/w/chart?cht=qr&chs=350x350&chld=M&choe=UTF-8&chl=14%3A5F%3AC4%3AF5%3AA9%3AE9%3A18%3A37%3A2A%3A8F%3ABA%3A82%3A68%3A48%3A01%3ACE%3AD6%3A8C%3A03%3A9E-MyComputer
 1. Open Nuntius on the phone, select QRCode menu item and scan the QRCode
